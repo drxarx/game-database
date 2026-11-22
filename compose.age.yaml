@@ -1,0 +1,21 @@
+name: gamesdatabase-age
+services:
+  db:
+    image: apache/age:release_PG18_1.8.0
+    environment:
+      POSTGRES_DB: games
+      POSTGRES_USER: games
+      POSTGRES_PASSWORD: ${GAMES_AGE_DB_PASSWORD:-games-age-local}
+    working_dir: /workspace
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./age:/workspace/age:ro
+      - ./sql:/workspace/sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "games", "-d", "games"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
