@@ -11,6 +11,7 @@ services:
       - pgdata:/var/lib/postgresql
       - ./sql/init:/docker-entrypoint-initdb.d:ro
       - ./sql:/workspace/sql:ro
+      - ./data:/workspace/data:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "games", "-d", "games"]
       interval: 2s

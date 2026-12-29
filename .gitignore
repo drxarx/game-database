@@ -1,0 +1,12 @@
+# User-provided game files stay outside Git.
+artifacts/
+data/myabandonware-html/
+__pycache__/
+*.exe
+*.com
+*.rom
+*.iso
+*.img
+*.zip
+*.7z
+*.rar

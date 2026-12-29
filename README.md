@@ -93,3 +93,41 @@ A busca textual usa os dicionários de português e inglês do PostgreSQL e índ
 ## Piloto de exploração em grafo
 
 O [piloto Apache AGE](age/README.md) acrescenta consultas de feitiços em contexto de batalha, efeitos e neutralizações, e analogias por padrões compartilhados. Ele usa uma cópia do catálogo em um Compose separado.
+
+## Inventário My Abandonware Puzzle
+
+`data/myabandonware_puzzle_catalog.tsv` guarda metadados das páginas públicas
+observadas. `data/myabandonware_page_status.tsv` guarda o estado de cada página
+1–235. A coleta atual encontrou 3.112 listagens em 208 páginas. Oito páginas
+retornaram conteúdo parcial e 27 rotas retornaram indisponível. O site mudou a
+quantidade e a disponibilidade durante a coleta, portanto páginas ausentes ficam
+registradas como lacuna, sem nomes inventados.
+
+`data/myabandonware_puzzle_manifest.tsv` aplica exclusões determinísticas para
+jogos de tabuleiro ou cartas, Sudoku, caça-palavras e palavras cruzadas, 2048 e
+clones de Tetris. O manifesto mantém 2.894 candidatos e 218 excluídos. Revise a
+classificação antes de publicar fatos como definitivos.
+
+Carregar o inventário no PostgreSQL:
+
+```sh
+docker compose exec -T db psql -X -U games -d games -f /workspace/sql/init/003_external_catalog.sql
+docker compose exec -T db psql -X -U games -d games -f /workspace/sql/seed_myabandonware.sql
+```
+
+O Compose monta `./data` em `/workspace/data`. As tabelas
+`external_catalog_run`, `external_catalog_page` e `external_game_listing`
+separam inventário bruto de `game`, `edition`, `build` e fatos confirmados.
+
+## Fila REA
+
+`scripts/build_rea_queue.py` gera `data/myabandonware_rea_queue.jsonl`. A fila
+contém só candidatos. Sem arquivo local fornecido pelo usuário ou redistribuível,
+o item fica `blocked`. Não baixei arquivos executáveis de abandonware nem os
+incluí no Git. Coloque artefatos autorizados em
+`artifacts/myabandonware/<listing_key>/` e gere a fila novamente.
+
+`analysis/README.md` define o protocolo REA para overview, strings, recursos,
+procedimentos, pseudocódigo, cenas, mecânicas, fatos, confiança e evidência.
+Hashes e referências entram no banco. Arquivos binários ficam fora do banco e do
+repositório.
