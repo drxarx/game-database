@@ -25,3 +25,16 @@ record:
 Do not commit archives, ROMs, disk images, extracted binaries or generated
 reports containing copyrighted executable content. Store only hashes, paths,
 short summaries and evidence references in the database.
+
+## Lote local atual
+
+Os arquivos fornecidos estão em `/STORAGE/games/abandonware`. O inventário com
+hashes está em `data/local_artifacts.tsv`. O primeiro relatório REA está em
+`analysis/rea/local_batch_01.json` e o snapshot em
+`analysis/rea/3d-lemmings-winterland.snapshot.json`.
+
+REA analisou `L3D.EXE` de 3D Lemmings Winterland com Ghidra 12.1.4. O resultado
+observou 389 procedimentos, 188 strings e seis segmentos. O lote também contém
+executáveis comprimidos ou formatos que exigem uma etapa adicional. Lemmings é
+self-extracting PKZIP, The Incredible Machine usa LZEXE e Myst usa NE Win16.
+Esses itens ficam pendentes, sem pseudocódigo inventado.

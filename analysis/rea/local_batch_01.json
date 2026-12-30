@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-30T00:19:11.400Z",
+  "tool": "REA/Ghidra",
+  "policy": "summary-only; raw executable-derived report kept outside Git",
+  "targets": [
+    {
+      "slug": "3d-lemmings-winterland",
+      "path": "/STORAGE/games/abandonware/extracted/3d-lemmings-winterland/lemmi3d/L3D.EXE",
+      "status": "analyzed",
+      "format": "dos-mz",
+      "architecture": "x86",
+      "sha256": "c3cbd1ceaeac47025391c2ffd383ea79e4d22fad66a4969eb5d453b1d9fe5ba7",
+      "counts": {"procedures": 389, "defined_strings": 188, "segments": 6},
+      "observations": [
+        {"kind": "asset", "locator": "REA:string:levels", "summary": "Level and block files plus scene, title and loading resources are named in the binary."},
+        {"kind": "mechanic", "locator": "REA:pseudocode:FUN_1000_0210", "summary": "Static decompilation shows a repeated update loop, countdown decrement and level-state transition branch."},
+        {"kind": "mechanic", "locator": "REA:string:role-and-goal", "summary": "UI strings expose lemming count, saved count, handler role, bomber, next level and exit/save actions."},
+        {"kind": "fact", "locator": "REA:hardware-constraints", "summary": "Binary reports 80386-or-better, EMS, MSCDEX/CD-ROM and multiple sound modes."}
+      ]
+    },
+    {
+      "slug": "lemmings",
+      "path": "/STORAGE/games/abandonware/extracted/lemmings/lemming1.pc/vgalemmi.exe",
+      "status": "blocked",
+      "reason": "REA rejected invalid or truncated PE header; file is a self-extracting PKZIP payload."
+    },
+    {
+      "slug": "lode-runner",
+      "path": "/STORAGE/games/abandonware/extracted/lode-runner/lode-runner/LR.COM",
+      "status": "blocked",
+      "format": "dos-com",
+      "sha256": "db4094be6983d67388ca31e27f0d964b97e5b6f4b0268f150a5f354e91dfcadb",
+      "reason": "REA opened the COM target, then provider cleanup failed before overview extraction."
+    },
+    {
+      "slug": "pipe-dream",
+      "path": "/STORAGE/games/abandonware/extracted/pipe-dream/pipe.exe",
+      "status": "blocked",
+      "reason": "REA Ghidra provider cleanup_incomplete prevented target analysis."
+    },
+    {
+      "slug": "incredible-machine",
+      "path": "/STORAGE/games/abandonware/extracted/incredible-machine/incredible-machine/TIM.EXE",
+      "status": "blocked",
+      "reason": "Executable is LZEXE-compressed and REA provider cleanup_incomplete prevented analysis."
+    },
+    {
+      "slug": "airxonix-installer",
+      "path": "/STORAGE/games/abandonware/extracted/airxonix/AirXonixInstaller.exe",
+      "status": "blocked",
+      "reason": "Inno Setup installer; REA provider cleanup_incomplete prevented analysis."
+    },
+    {
+      "slug": "airball-installer",
+      "path": "/STORAGE/games/abandonware/setup-00297-Airball-dosbox.exe",
+      "status": "blocked",
+      "reason": "DOSBox installer; REA provider cleanup_incomplete prevented analysis."
+    },
+    {
+      "slug": "myst-win16",
+      "path": "/STORAGE/games/abandonware/myst-extract/MYST.RUN",
+      "status": "blocked",
+      "format": "windows-ne-16bit",
+      "reason": "REA reported unsupported NE executable in MZ image."
+    }
+  ]
+}

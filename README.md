@@ -131,3 +131,11 @@ incluí no Git. Coloque artefatos autorizados em
 procedimentos, pseudocódigo, cenas, mecânicas, fatos, confiança e evidência.
 Hashes e referências entram no banco. Arquivos binários ficam fora do banco e do
 repositório.
+
+## Lote local de artefatos e links selecionados
+
+`data/myabandonware_batch_02.tsv` registra dez links diretos escolhidos para a
+próxima rodada. `data/local_artifacts.tsv` registra nove arquivos locais com
+hash, tamanho e estado de extração. O relatório resumido REA está em
+`analysis/rea/local_batch_01.json`. Arquivos de jogos e snapshot bruto ficam
+fora do Git.
